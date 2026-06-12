@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>小鹏公众号封面图拼接助手</title>
+    <link rel="stylesheet" href="./vendor/cropperjs/cropper.min.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <h1>小鹏公众号封面图拼接助手</h1>
+        <p>上传大图和小图，自动生成微信公众号封面拼接图</p>
+      </header>
+
+      <section class="upload-grid" aria-label="图片上传">
+        <label class="upload-box" for="largeInput">
+          <span class="upload-title">上传大图</span>
+          <span class="upload-desc">裁剪比例 1175:500</span>
+          <input id="largeInput" type="file" accept="image/*" />
+        </label>
+
+        <label class="upload-box" for="smallInput">
+          <span class="upload-title">上传小图</span>
+          <span class="upload-desc">裁剪比例 1:1</span>
+          <input id="smallInput" type="file" accept="image/*" />
+        </label>
+      </section>
+
+      <section class="crop-grid" aria-label="图片裁剪">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>大图裁剪</h2>
+              <p>固定比例 1175:500</p>
+            </div>
+            <button class="secondary" type="button" data-reupload="large">
+              重新上传
+            </button>
+          </div>
+          <div class="crop-frame crop-frame-large">
+            <img id="largeImage" alt="大图裁剪预览" />
+            <div class="empty-tip" id="largeEmpty">请先上传大图</div>
+          </div>
+          <div class="toolbar">
+            <button type="button" id="confirmLarge" disabled>确认大图裁剪</button>
+          </div>
+          <div class="cropped-result" id="largeResult">
+            <h3>已裁剪大图预览</h3>
+            <div class="cropped-preview cropped-preview-large">
+              <img id="largeCroppedPreview" alt="已裁剪大图预览" />
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>小图裁剪</h2>
+              <p>固定比例 1:1</p>
+            </div>
+            <button class="secondary" type="button" data-reupload="small">
+              重新上传
+            </button>
+          </div>
+          <div class="crop-frame crop-frame-small">
+            <img id="smallImage" alt="小图裁剪预览" />
+            <div class="empty-tip" id="smallEmpty">请先上传小图</div>
+          </div>
+          <div class="toolbar">
+            <button type="button" id="confirmSmall" disabled>确认小图裁剪</button>
+          </div>
+          <div class="cropped-result" id="smallResult">
+            <h3>已裁剪小图预览</h3>
+            <div class="cropped-preview cropped-preview-small">
+              <img id="smallCroppedPreview" alt="已裁剪小图预览" />
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="preview-panel" aria-label="最终预览">
+        <div class="panel-head">
+          <div>
+            <h2>最终封面预览</h2>
+            <p>输出尺寸：1675×500</p>
+          </div>
+          <div class="action-row">
+            <button type="button" id="generateCover">生成封面</button>
+            <button class="secondary" type="button" id="downloadCover">
+              下载图片
+            </button>
+            <button class="secondary" type="button" id="resetAll">重新开始</button>
+          </div>
+        </div>
+
+        <div class="cover-preview">
+          <canvas id="previewCanvas" width="1675" height="500"></canvas>
+          <div class="empty-tip" id="previewEmpty">
+            确认两张图片裁剪后，可在这里预览拼接效果
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./vendor/cropperjs/cropper.min.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
